@@ -3,7 +3,7 @@ title = "Projects"
 template_page = "page.html"
 +++
 
-All my projects are hosted at [github.com/edg-l](https://github.com/edg-l) and [git.edgarluque.com](https://git.edgarluque.com/)
+All my projects are hosted at [github.com/edg-l](https://github.com/edg-l) and [git.edgl.dev](https://git.edgl.dev/)
 
 ## Driftwire
 

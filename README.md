@@ -1,4 +1,4 @@
-# edgarluque.com
+# edgl.dev
 My personal blog, powered by zola.
 
 # License
