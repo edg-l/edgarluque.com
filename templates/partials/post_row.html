@@ -10,15 +10,19 @@
   {%- endfor -%}
   {%- set_global parts = parts | sort(attribute="extra.series_part") -%}
   {%- endif %}
-  {% if parts | length > 1 -%}
+  {#- A series titled "Name: Part N" is read in order, so its row names the series and opens part 1.
+      In any other series each post stands alone, so the row is the newest post with the others under it. -#}
+  {%- set numbered = parts | length > 1 and ": Part" in page.title %}
+  {% if numbered -%}
   <a class="post-link" href="{{ parts[0].permalink }}">{{ page.title | split(pat=": Part") | first }}</a>
   {%- else -%}
   <a class="post-link" href="{{ page.permalink }}" title="{{ page.description }}">{{ page.title }}</a>
   {%- endif %}
   {% if newest | default(value=false) or parts | length > 1 -%}
   <div class="post-note">
-    {% if newest | default(value=false) %}<p>{% if parts | length > 1 %}New in part {{ page.extra.series_part }}: {% endif %}{{ page.description }}</p>{% endif %}
-    {% if parts | length > 1 %}<p>{% for p in parts %}<a href="{{ p.permalink }}" title="{{ p.description }}">Part {{ p.extra.series_part }}</a> {% endfor %}since {{ parts[0].date | date(format="%B %Y") }}</p>{% endif %}
+    {% if newest | default(value=false) %}<p>{% if numbered %}New in part {{ page.extra.series_part }}: {% endif %}{{ page.description }}</p>{% endif %}
+    {% if numbered %}<p class="parts">{% for p in parts %}<a href="{{ p.permalink }}" title="{{ p.description }}">Part {{ p.extra.series_part }}</a> {% endfor %}since {{ parts[0].date | date(format="%B %Y") }}</p>
+    {% elif parts | length > 1 %}<p>More on {{ series }}: {% for p in parts | slice(end=parts | length - 1) | reverse %}<a href="{{ p.permalink }}" title="{{ p.description }}">{{ p.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
   </div>
   {%- endif %}
   <span class="post-meta">
@@ -31,6 +35,6 @@
     {%- endif -%}
     {%- endfor -%}
     {%- endif -%}
-    {% if parts | length < 2 %}<span class="post-time">{{ page.reading_time }} min</span>{% endif %}
+    {% if not numbered %}<span class="post-time">{{ page.reading_time }} min</span>{% endif %}
   </span>
 </li>
