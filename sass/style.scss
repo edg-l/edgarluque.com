@@ -92,6 +92,46 @@ svg {
   max-width: 100%;
 }
 
+/* Diagrams built by figures/fig.py. Each one has a layout for phones. */
+.fig {
+  margin-block: calc(var(--step) * 1.5);
+
+  svg {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  text {
+    font-family: var(--font-mono);
+  }
+
+  figcaption {
+    max-width: 760px;
+    margin: 0.75rem auto 0;
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+}
+
+.fig-wide {
+  max-width: 760px;
+}
+
+.fig-narrow {
+  display: none;
+  max-width: 420px;
+}
+
+@media screen and (max-width: $narrow) {
+  .fig-wide {
+    display: none;
+  }
+
+  .fig-narrow {
+    display: block;
+  }
+}
+
 input,
 button,
 textarea,

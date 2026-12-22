@@ -1,33 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" role="img" aria-labelledby="bal-index-title bal-index-desc" class="bal-index">
-  <title id="bal-index-title">Block access index timeline</title>
-  <desc id="bal-index-desc">Horizontal timeline showing index 0 for pre-execution system contracts, indices 1 through n for transactions, and index n+1 for withdrawals.</desc>
-  <style>
-    .bal-index { width: 100%; max-width: 760px; height: auto; margin-inline: auto; }
-    .axis { stroke: #4d7577; stroke-width: 2; }
-    .node-tx { fill: #14191F; stroke: #E6E1CF; stroke-width: 2; }
-    .node-sys { fill: #14191F; stroke: #7abec2; stroke-width: 2; }
-    .idx-label { fill: #7abec2; font-family: 'JetBrains Mono Variable', 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; text-anchor: middle; }
-    .phase-label { fill: #E6E1CF; font-family: 'JetBrains Mono Variable', 'JetBrains Mono', monospace; font-size: 12px; text-anchor: middle; }
-    .phase-sub { fill: #E6E1CF; opacity: 0.6; font-family: 'JetBrains Mono Variable', 'JetBrains Mono', monospace; font-size: 11px; text-anchor: middle; }
-    .ellipsis { fill: #E6E1CF; opacity: 0.6; font-family: 'JetBrains Mono Variable', 'JetBrains Mono', monospace; font-size: 18px; text-anchor: middle; }
-  </style>
-  <line x1="60" y1="80" x2="620" y2="80" class="axis" />
-  <text x="80"  y="50" class="idx-label">0</text>
-  <text x="200" y="50" class="idx-label">1</text>
-  <text x="320" y="50" class="idx-label">2</text>
-  <text x="500" y="50" class="idx-label">n</text>
-  <text x="600" y="50" class="idx-label">n+1</text>
-  <circle cx="80"  cy="80" r="10" class="node-sys" />
-  <circle cx="200" cy="80" r="10" class="node-tx" />
-  <circle cx="320" cy="80" r="10" class="node-tx" />
-  <circle cx="500" cy="80" r="10" class="node-tx" />
-  <circle cx="600" cy="80" r="10" class="node-sys" />
-  <text x="410" y="86" class="ellipsis">···</text>
-  <text x="80"  y="110" class="phase-label">system</text>
-  <text x="80"  y="128" class="phase-sub">pre-exec</text>
-  <text x="200" y="110" class="phase-label">tx 1</text>
-  <text x="320" y="110" class="phase-label">tx 2</text>
-  <text x="500" y="110" class="phase-label">tx n</text>
-  <text x="600" y="110" class="phase-label">withdrawals</text>
-  <text x="600" y="128" class="phase-sub">post-exec</text>
-</svg>
+<figure class="fig">
+<svg class="fig-wide" viewBox="0 0 760 88" role="img" aria-label="Index 0 is for the system contracts called before any transaction, indices 1 to n are the transactions, and index n+1 is for withdrawals and the other system calls after them."><rect x="5" y="5" width="175" height="36" rx="2" fill="#334a51" stroke="var(--cyan)" stroke-width="1.5"/><rect x="180" y="5" width="100" height="36" rx="2" fill="var(--panel)" stroke="var(--accent)" stroke-width="1"/><rect x="280" y="5" width="100" height="36" rx="2" fill="var(--panel)" stroke="var(--accent)" stroke-width="1"/><rect x="380" y="5" width="100" height="36" rx="2" fill="var(--panel)" stroke="#33494c" stroke-width="1" stroke-dasharray="3 3"/><rect x="480" y="5" width="100" height="36" rx="2" fill="var(--panel)" stroke="var(--accent)" stroke-width="1"/><rect x="580" y="5" width="175" height="36" rx="2" fill="#334a51" stroke="var(--cyan)" stroke-width="1.5"/><text x="92.5" y="27.6" fill="var(--fg)" font-size="13" text-anchor="middle">0</text><text x="92.5" y="62.5" fill="var(--fg)" font-size="13" text-anchor="middle">system calls</text><text x="92.5" y="80.2" fill="var(--muted)" font-size="12" text-anchor="middle">before the block&#x27;s txs</text><text x="230" y="27.6" fill="var(--fg)" font-size="13" text-anchor="middle">1</text><text x="230" y="62.5" fill="var(--fg)" font-size="13" text-anchor="middle">tx 1</text><text x="230" y="80.2" fill="var(--muted)" font-size="12" text-anchor="middle"></text><text x="330" y="27.6" fill="var(--fg)" font-size="13" text-anchor="middle">2</text><text x="330" y="62.5" fill="var(--fg)" font-size="13" text-anchor="middle">tx 2</text><text x="330" y="80.2" fill="var(--muted)" font-size="12" text-anchor="middle"></text><text x="430" y="27.6" fill="var(--muted)" font-size="13" text-anchor="middle">...</text><text x="430" y="62.5" fill="var(--fg)" font-size="13" text-anchor="middle"></text><text x="430" y="80.2" fill="var(--muted)" font-size="12" text-anchor="middle"></text><text x="530" y="27.6" fill="var(--fg)" font-size="13" text-anchor="middle">n</text><text x="530" y="62.5" fill="var(--fg)" font-size="13" text-anchor="middle">tx n</text><text x="530" y="80.2" fill="var(--muted)" font-size="12" text-anchor="middle"></text><text x="667.5" y="27.6" fill="var(--fg)" font-size="13" text-anchor="middle">n+1</text><text x="667.5" y="62.5" fill="var(--fg)" font-size="13" text-anchor="middle">withdrawals</text><text x="667.5" y="80.2" fill="var(--muted)" font-size="12" text-anchor="middle">and system calls</text></svg>
+<svg class="fig-narrow" viewBox="0 0 350 203" role="img" aria-label="Index 0 is for the system contracts called before any transaction, indices 1 to n are the transactions, and index n+1 is for withdrawals and the other system calls after them."><rect x="5" y="5" width="56" height="32" rx="2" fill="#334a51" stroke="var(--cyan)" stroke-width="1.5"/><rect x="5" y="37" width="56" height="32" rx="2" fill="var(--panel)" stroke="var(--accent)" stroke-width="1"/><rect x="5" y="69" width="56" height="32" rx="2" fill="var(--panel)" stroke="var(--accent)" stroke-width="1"/><rect x="5" y="101" width="56" height="32" rx="2" fill="var(--panel)" stroke="#33494c" stroke-width="1" stroke-dasharray="3 3"/><rect x="5" y="133" width="56" height="32" rx="2" fill="var(--panel)" stroke="var(--accent)" stroke-width="1"/><rect x="5" y="165" width="56" height="32" rx="2" fill="#334a51" stroke="var(--cyan)" stroke-width="1.5"/><text x="33" y="25.6" fill="var(--fg)" font-size="13" text-anchor="middle">0</text><text x="74" y="25.6" fill="var(--fg)" font-size="13" text-anchor="start">system calls before the block&#x27;s txs</text><text x="33" y="57.5" fill="var(--fg)" font-size="13" text-anchor="middle">1</text><text x="74" y="57.5" fill="var(--fg)" font-size="13" text-anchor="start">tx 1</text><text x="33" y="89.5" fill="var(--fg)" font-size="13" text-anchor="middle">2</text><text x="74" y="89.5" fill="var(--fg)" font-size="13" text-anchor="start">tx 2</text><text x="33" y="121.5" fill="var(--muted)" font-size="13" text-anchor="middle">...</text><text x="74" y="121.5" fill="var(--fg)" font-size="13" text-anchor="start"></text><text x="33" y="153.6" fill="var(--fg)" font-size="13" text-anchor="middle">n</text><text x="74" y="153.6" fill="var(--fg)" font-size="13" text-anchor="start">tx n</text><text x="33" y="185.6" fill="var(--fg)" font-size="13" text-anchor="middle">n+1</text><text x="74" y="185.6" fill="var(--fg)" font-size="13" text-anchor="start">withdrawals and system calls</text></svg>
+<figcaption>The block access index over a block with n transactions.</figcaption>
+</figure>
