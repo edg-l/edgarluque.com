@@ -1,6 +1,26 @@
 <li class="post-row">
   <time class="post-date" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+  {#- index.html sets `series` for a row that stands for a whole series, and `newest` for its first row. -#}
+  {%- set series = series | default(value="") -%}
+  {%- set parts = [] -%}
+  {%- if series -%}
+  {%- set blog = get_section(path="blog/_index.md") -%}
+  {%- for p in blog.pages -%}
+  {%- if p.extra.series | default(value="") == series -%}{%- set_global parts = parts | concat(with=p) -%}{%- endif -%}
+  {%- endfor -%}
+  {%- set_global parts = parts | sort(attribute="extra.series_part") -%}
+  {%- endif %}
+  {% if parts | length > 1 -%}
+  <a class="post-link" href="{{ parts[0].permalink }}">{{ page.title | split(pat=": Part") | first }}</a>
+  {%- else -%}
   <a class="post-link" href="{{ page.permalink }}" title="{{ page.description }}">{{ page.title }}</a>
+  {%- endif %}
+  {% if newest | default(value=false) or parts | length > 1 -%}
+  <div class="post-note">
+    {% if newest | default(value=false) %}<p>{% if parts | length > 1 %}New in part {{ page.extra.series_part }}: {% endif %}{{ page.description }}</p>{% endif %}
+    {% if parts | length > 1 %}<p>{% for p in parts %}<a href="{{ p.permalink }}" title="{{ p.description }}">Part {{ p.extra.series_part }}</a> {% endfor %}since {{ parts[0].date | date(format="%B %Y") }}</p>{% endif %}
+  </div>
+  {%- endif %}
   <span class="post-meta">
     {#- On a category page the term is already the heading, so it is not repeated on every row. -#}
     {%- set skip_category = current_term | default(value="") -%}
@@ -11,6 +31,6 @@
     {%- endif -%}
     {%- endfor -%}
     {%- endif -%}
-    <span class="post-time">{{ page.reading_time }} min</span>
+    {% if parts | length < 2 %}<span class="post-time">{{ page.reading_time }} min</span>{% endif %}
   </span>
 </li>

@@ -32,6 +32,10 @@
   --muted: #9a978c;
   --accent: #4d7577;
   --cyan: #7abec2;
+  /* The keyword orange of the code theme. Only for hover, the current item and
+     the key box of a diagram. */
+  --warm: #ff8f40;
+  --underline: #6a9a9c;
   --panel: #0f1419;
   --rule: rgba(77, 119, 119, 0.45);
   --rule-soft: rgba(77, 119, 119, 0.22);
@@ -188,6 +192,15 @@ h1,
   }
 }
 
+article .page-title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+
+  @media screen and (max-width: $narrow) {
+    font-size: 1.75rem;
+  }
+}
+
 h2 {
   font-size: 1.3rem;
   letter-spacing: -0.01em;
@@ -217,11 +230,11 @@ p {
 a {
   color: var(--fg);
   text-underline-offset: 4px;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--underline);
 
   &:hover {
-    text-decoration-color: var(--cyan);
-    color: var(--cyan);
+    text-decoration-color: var(--warm);
+    color: var(--warm);
   }
 }
 
@@ -280,6 +293,30 @@ hr {
   gap: 12px 24px;
   padding-top: 32px;
   padding-bottom: 20px;
+
+  .brand {
+    margin-right: auto;
+  }
+
+  /* Below this the links don't fit beside the search box. */
+  @media screen and (max-width: 860px) {
+    .site-nav {
+      order: 1;
+      width: 100%;
+    }
+  }
+
+  @media screen and (max-width: $narrow) {
+    /* The footer has this link too. */
+    .nav-github {
+      display: none;
+    }
+
+    #site-search,
+    #site-search:focus {
+      width: 120px;
+    }
+  }
 }
 
 .content {
@@ -333,12 +370,13 @@ article {
     text-decoration: none;
 
     &:hover {
-      color: var(--cyan);
+      color: var(--warm);
     }
   }
 }
 
 .nav-search {
+  display: flex;
   position: relative;
 }
 
@@ -481,15 +519,18 @@ ul.posts {
   .post-row {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr) max-content;
-    grid-template-areas: 'date title meta';
+    grid-template-areas:
+      'date title meta'
+      '. note note';
     align-items: baseline;
-    gap: 4px 16px;
+    column-gap: 16px;
     padding: 5px 0;
 
     @media screen and (max-width: $narrow) {
       grid-template-columns: max-content minmax(0, 1fr);
       grid-template-areas:
         'title title'
+        'note note'
         'date meta';
     }
   }
@@ -505,6 +546,24 @@ ul.posts {
   .post-link {
     grid-area: title;
     text-decoration-color: var(--rule);
+
+    &:hover {
+      text-decoration-color: var(--warm);
+    }
+  }
+
+  .post-note {
+    grid-area: note;
+    color: var(--muted);
+    font-size: 0.9375rem;
+
+    p {
+      margin: 0.15rem 0 0.25rem;
+    }
+
+    a {
+      margin-right: 0.6em;
+    }
   }
 
   .post-meta {
@@ -512,23 +571,18 @@ ul.posts {
     justify-self: end;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 14px;
     font-size: 0.8125rem;
     white-space: nowrap;
   }
 
   .cat-badge {
-    display: inline-block;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 0 6px;
     text-decoration: none;
     color: var(--muted);
     text-transform: lowercase;
 
     &:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
+      color: var(--warm);
     }
   }
 
@@ -564,7 +618,7 @@ ul.categories {
     color: var(--muted);
 
     &:hover {
-      color: var(--cyan);
+      color: var(--warm);
     }
   }
 }
@@ -592,7 +646,7 @@ ul.categories {
     color: var(--muted);
 
     &:hover {
-      color: var(--cyan);
+      color: var(--warm);
     }
   }
 }
@@ -629,8 +683,7 @@ ul.categories {
   }
 
   .series-current {
-    color: var(--muted);
-    font-style: italic;
+    color: var(--warm);
   }
 }
 
@@ -817,7 +870,7 @@ tbody tr:nth-child(even) {
     color: var(--muted);
 
     &:hover {
-      color: var(--cyan);
+      color: var(--warm);
     }
   }
 }

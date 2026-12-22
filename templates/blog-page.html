@@ -39,7 +39,7 @@
 </p>
 
 {% if page.toc %}
-<details class="toc" open>
+<details class="toc">
   <summary>Table of Contents</summary>
   <ul>
     {% for h2 in page.toc %}
@@ -76,9 +76,9 @@
   {% for sp in series_pages %}
     <li>
       {% if sp.permalink == page.permalink %}
-        <span class="series-current">Part {{ sp.extra.series_part | default(value=loop.index) }} — {{ sp.title }} (this post)</span>
+        <span class="series-current">{{ sp.title }} (this post)</span>
       {% else %}
-        <a href="{{ sp.permalink }}">Part {{ sp.extra.series_part | default(value=loop.index) }} — {{ sp.title }}</a>
+        <a href="{{ sp.permalink }}">{{ sp.title }}</a>
       {% endif %}
     </li>
   {% endfor %}

@@ -49,20 +49,20 @@
         <a href="/about" title="About me">About</a>
         <a href="/projects" title="Projects I created/contributed">Projects</a>
         <a href="/misc" title="Miscellaneous stuff">Misc</a>
-        <a href="https://github.com/edg-l" title="My GitHub profile" rel="me">GitHub</a>
-        <span class="nav-search">
-          <label class="visually-hidden" for="site-search">Search the site</label>
-          <input type="search" id="site-search" placeholder="Search… (press /)" autocomplete="off" spellcheck="false" />
-          <div id="site-search-results" hidden></div>
-        </span>
+        <a class="nav-github" href="https://github.com/edg-l" title="My GitHub profile" rel="me">GitHub</a>
       </nav>
+      <span class="nav-search">
+        <label class="visually-hidden" for="site-search">Search the site</label>
+        <input type="search" id="site-search" placeholder="Search" title="Press / to search" autocomplete="off" spellcheck="false" />
+        <div id="site-search-results" hidden></div>
+      </span>
     </header>
     <section class="section container content" id="content">
       {% block content %} {% endblock %}
     </section>
 
     <section class="section container footer">
-        <p>Copyright &copy; 2019-{{ now() | date(format="%Y") }} Edgar Luque</p>
+        <p>Copyright &copy; 2019-{{ now() | date(format="%Y") }} Edgar Luque · <a href="https://github.com/edg-l" rel="me">GitHub</a></p>
         <p>This page is licensed under a <a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0 International License (CC BY-ND 4.0)</a>.</p>
     </section>
 

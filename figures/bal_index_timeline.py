@@ -5,12 +5,12 @@ ALT = (
 CAPTION = "The block access index over a block with n transactions."
 
 STEPS = [
-    ("0", "system calls", "before the block's txs", "key"),
+    ("0", "system calls", "before the block's txs", "on"),
     ("1", "tx 1", "", "plain"),
     ("2", "tx 2", "", "plain"),
     ("...", "", "", "off"),
     ("n", "tx n", "", "plain"),
-    ("n+1", "withdrawals", "and system calls", "key"),
+    ("n+1", "withdrawals", "and system calls", "on"),
 ]
 
 
@@ -24,7 +24,7 @@ def draw(f):
         return
     x = 5
     for index, what, more, kind in STEPS:
-        w = 175 if kind == "key" else 100
+        w = 175 if kind == "on" else 100
         b = f.box(x, 5, w, 36, index, kind=kind)
         f.text(b.cx, 58, what, anchor="middle")
         f.text(b.cx, 76, more, MUTED, SMALL, "middle")

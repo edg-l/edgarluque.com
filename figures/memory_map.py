@@ -30,7 +30,7 @@ KIND = {None: "off", 0: "on", 1: "plain", "self": "key"}
 
 
 def draw(f):
-    from fig import CYAN, MUTED, SMALL
+    from fig import MUTED, SMALL, WARM
 
     if f.narrow:
         band, w, h, bits, bw, n = 86, 188, 38, 284, 60, 3
@@ -56,8 +56,8 @@ def draw(f):
         y += h
     if not f.narrow:
         top, bottom = spans["the bitmap itself"]
-        f.text(590, (top + bottom) / 2 - 8, "its own frames are", CYAN, SMALL)
-        f.text(590, (top + bottom) / 2 + 8, "marked allocated", CYAN, SMALL)
+        f.text(590, (top + bottom) / 2 - 8, "its own frames are", WARM, SMALL)
+        f.text(590, (top + bottom) / 2 + 8, "marked allocated", WARM, SMALL)
         first = spans["USABLE", "0x0000_1000"][0]
         last = spans["USABLE", "0x8000_0000"][1]
         f.bracket(402, first, last)

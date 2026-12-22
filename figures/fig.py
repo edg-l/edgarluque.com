@@ -22,13 +22,13 @@ PAD = 7
 
 # The site palette, as variables from sass/style.scss.
 FG, MUTED = "var(--fg)", "var(--muted)"
-ACCENT, CYAN, PANEL = "var(--accent)", "var(--cyan)", "var(--panel)"
+ACCENT, WARM, PANEL = "var(--accent)", "var(--warm)", "var(--panel)"
 
 # What a box means: fill, stroke, stroke width, dash, label colour.
 KINDS = {
     "plain": (PANEL, ACCENT, 1, None, FG),
     "on": ("#243339", ACCENT, 1.5, None, FG),
-    "key": ("#334a51", CYAN, 1.5, None, FG),
+    "key": ("#3a2a20", WARM, 1.5, None, FG),
     "off": (PANEL, "#33494c", 1, "3 3", MUTED),
 }
 

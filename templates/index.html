@@ -8,12 +8,18 @@
 <h2 class="visually-hidden">Articles</h2>
 <ul class="posts">
   {% set current_year = 0 %}
+  {% set seen = [] %}
   {% for page in section.pages %}
+  {#- A series is one row, at the date of its newest part. -#}
+  {% set series = page.extra.series | default(value="") %}
+  {% if series and series in seen %}{% continue %}{% endif %}
+  {% if series %}{% set_global seen = seen | concat(with=series) %}{% endif %}
   {% set post_year = page.date | date(format="%Y") | int %}
   {% if post_year != current_year %}
   {% set_global current_year = post_year %}
   <li class="year-heading"><h3>{{ post_year }}</h3></li>
   {% endif %}
+  {% set newest = loop.first %}
   {% include "partials/post_row.html" %}
   {% endfor %}
 </ul>
